@@ -16,8 +16,6 @@ public class EchoApiTests {
                 .setContentType("application/json")
                 .build();
     }
-
-    // Тест для GET
     @Test
     public void testGetRequest() {
         given()
@@ -29,8 +27,6 @@ public class EchoApiTests {
                 .statusCode(200)
                 .body("args.test", equalTo("value"));
     }
-
-    // Тест для POST
     @Test
     public void testPostRequest() {
         String requestBody = "{\"key\": \"value\"}";
@@ -44,8 +40,6 @@ public class EchoApiTests {
                 .statusCode(200)
                 .body("json.key", equalTo("value"));
     }
-
-    // Тест для PUT
     @Test
     public void testPutRequest() {
         String requestBody = "{\"updated\": \"data\"}";
@@ -59,8 +53,6 @@ public class EchoApiTests {
                 .statusCode(200)
                 .body("json.updated", equalTo("data"));
     }
-
-    // Тест для PATCH
     @Test
     public void testPatchRequest() {
         String requestBody = "{\"partial\": \"update\"}";
@@ -74,8 +66,6 @@ public class EchoApiTests {
                 .statusCode(200)
                 .body("json.partial", equalTo("update"));
     }
-
-    // Тест для DELETE
     @Test
     public void testDeleteRequest() {
         given()
